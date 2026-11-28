@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Граф исследований</title>
+  <link rel="stylesheet" href="/static/graph.css">
+  <script type="module" src="/static/graph.js"></script>
+</head>
+<body>
+<main class="workspace">
+  <section class="diagram" aria-label="Схема исследования">
+    <div class="plot" tabindex="0" role="region" aria-label="Прокручиваемое полотно графа">
+      <div class="sheet">
+        <div class="canvas-top">
+          <h1 class="canvas-title">Граф исследований</h1>
+          <div class="canvas-actions" aria-label="Действия с исследованием">
+            <label class="visually-hidden" for="studies">Выбрать исследование</label>
+            <select id="studies" disabled>
+              <option value="">Выбрать исследование</option>
+            </select>
+            <button type="button" id="new-study" disabled>Новое исследование</button>
+            <button type="button" id="new-node" disabled>Добавить черновик</button>
+          </div>
+        </div>
+        <div id="graph-message" class="graph-message" role="status">Загружаем исследования…</div>
+        <svg class="drawing" role="group" aria-label="Гипотезы и связи слева направо" hidden>
+          <defs>
+            <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M1 1l6 3-6 3" fill="none" stroke="context-stroke" stroke-width="1.35"/>
+            </marker>
+          </defs>
+          <g id="edges" aria-hidden="true"></g>
+          <g id="nodes"></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+  <aside class="inspector" aria-label="Гипотеза и действия">
+    <div id="feedback" class="small feedback" role="status"></div>
+    <div id="node-card">
+      <div id="summary" aria-live="polite"></div>
+      <button class="disclosure" id="disclosure" type="button" aria-controls="results" aria-expanded="false" hidden>
+        <span>Открыть результаты</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <button type="button" class="disclosure" id="approve" hidden>Дать допуск к проверке</button>
+      <div id="composition" class="panel-section"></div>
+      <div id="results" class="panel-section" aria-live="polite" hidden></div>
+    </div>
+    <form id="study-form" hidden>
+      <h2>Новое исследование</h2>
+      <label>Название<input name="title" required></label>
+      <div class="form-actions">
+        <button type="submit" class="primary">Создать исследование</button>
+        <button type="button" data-cancel>Отмена</button>
+      </div>
+    </form>
+    <form id="node-form" hidden>
+      <h2>Новый черновик</h2>
+      <label>Название<input name="title" required></label>
+      <label>Правило<textarea name="rule" rows="5" required></textarea></label>
+      <fieldset id="incoming">
+        <legend>Входящие связи</legend>
+        <div id="link-rows"></div>
+        <button type="button" id="add-link">Добавить связь</button>
+      </fieldset>
+      <div class="form-actions">
+        <button type="submit" class="primary">Создать черновик</button>
+        <button type="button" data-cancel>Отмена</button>
+      </div>
+    </form>
+  </aside>
+</main>
+</body>
+</html>
